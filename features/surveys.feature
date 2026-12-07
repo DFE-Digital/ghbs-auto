@@ -1,0 +1,14 @@
+@regression @surveys
+Feature: GHBS - Surveys
+  Background:
+    Given we open and validate the fabs homepage
+
+  Scenario: CORE-760-1: FABS - Customer Satisfaction Survey - Via the footer link
+    Given I access the Feedback Survey via the footer link
+    And complete the feedback survey screens with standard responses
+    Then I successfully arrive on the Thank you screen
+
+
+
+
+
