@@ -82,19 +82,47 @@ class CssMethods < SurveysBasePage
   end
 
   def complete_p5_clear_to_use_ratings
-    # TODO css_p5_clear_to_use_rating_comps
+    # Confirm we are on the "It was clear to me what I could use this service to do" page
+    expect(page).to have_current_path(%r{/customer_satisfaction_surveys/}, url: true, wait: 10)
+    expect(page).to have_current_path(%r{/clear_to_use_rating/edit}, url: true, wait: 10)
+    expect(css_p5_clear_to_use_rating_comps.text_page_heading.text).to include("It was clear to me what I could use this service to do")
+
+    # Set the "radio_neutral" option
+    css_p5_clear_to_use_rating_comps.radio_neutral.click
+
+    # Continue on to the relevant org selection screen
+    css_p5_clear_to_use_rating_comps.button_continue.click
   end
 
   def complete_p6_recommendation_likelihood
-    # TODO css_p6_recommendation_likelihood_comps
+    # Confirm we are on the "On a scale of 0 to 10, how likely are you to recommend us to a colleague?" page
+    expect(page).to have_current_path(%r{/customer_satisfaction_surveys/}, url: true, wait: 10)
+    expect(page).to have_current_path(%r{/recommendation_likelihood/edit}, url: true, wait: 10)
+    expect(css_p6_recommendation_likelihood_comps.text_page_heading.text).to include("On a scale of 0 to 10, how likely are you to recommend us to a colleague?")
+
+    # Set the "radio_strongly_agree" option to 6
+    css_p6_recommendation_likelihood_comps.radio_strongly_agree(6).click
+
+    # Continue on to the relevant org selection screen
+    css_p6_recommendation_likelihood_comps.button_continue.click
   end
 
   def complete_p7_improvements
-    # TODO css_p7_improvements_comps
+    # Confirm we are on the "Please tell us how we could improve this service" page
+    expect(page).to have_current_path(%r{/customer_satisfaction_surveys/}, url: true, wait: 10)
+    expect(page).to have_current_path(%r{/improvements/edit}, url: true, wait: 10)
+    expect(css_p7_improvements_comps.text_page_heading.text).to include("Please tell us how we could improve this service")
+
+    # Tell them how they could improve the service
+    css_p7_improvements_comps.textarea_how_to_improve.set("By introducing lots more automation.")
+
+    # Continue on to the relevant org selection screen
+    css_p7_improvements_comps.button_continue.click
   end
 
   def complete_p8_thanks
-    # TODO css_p7_improvements_comps
+    # Confirm we are on the final "Thank you" page
+    expect(page).to have_current_path(%r{/customer_satisfaction_surveys/thank_you}, url: true, wait: 10)
+    expect(css_p8_thank_you_comps.text_page_heading.text).to include("Thank you")
   end
-
 end

@@ -12,3 +12,7 @@ And(/^complete the feedback survey screens with standard responses$/) do
   css_methods.complete_p6_recommendation_likelihood
   css_methods.complete_p7_improvements
 end
+
+Then(/^I successfully arrive on the Thank you screen$/) do
+  css_methods.complete_p8_thanks
+end
